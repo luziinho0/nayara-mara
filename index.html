@@ -245,6 +245,7 @@ button{cursor:pointer}
       </div>
     </div>
     <div class="price">
+      <div class="seg" role="group" aria-label="Tipo de preço"><button data-modo="cliente">Cliente final</button><button data-modo="salao">Salão</button></div>
       <p class="dica">Toque na foto para ver o rótulo de perto.</p>
       <div id="precos"></div>
     </div>
@@ -267,6 +268,7 @@ button{cursor:pointer}
 
 <section id="tabela">
   <div class="topo"><h2>Tabela completa</h2><input id="busca" type="search" placeholder="Buscar: máscara, cachos, 500 g" aria-label="Buscar produto"></div>
+  <div class="seg" role="group" aria-label="Tipo de preço"><button data-modo="cliente">Cliente final</button><button data-modo="salao">Salão</button></div>
   <p id="nada" hidden>Nenhum produto com esse nome. Tente outra palavra.</p>
   <div id="lista"></div>
 </section>
@@ -295,8 +297,8 @@ button{cursor:pointer}
 <dialog id="quem" aria-labelledby="quemt"><button class="x" data-fecha="1" aria-label="Fechar">×</button><h3 id="quemt">Com quem você quer falar?</h3><p>Seu pedido já vai escrito na mensagem.</p><div id="vendedoras"></div></dialog>
 <dialog id="zoom" aria-label="Detalhes do produto"></dialog>
 
-<script src="dados.js?v=3"></script>
-<script src="maison.js?v=3"></script>
+<script src="dados.js?v=4"></script>
+<script src="maison.js?v=4"></script>
 <script src="cabelo.js"></script>
 <script>
 {
@@ -312,7 +314,7 @@ const USOS = [[/colônia|barbear|descolorante|escova|theraplex|^OX/i, ""], [/^co
 /* itens com chave estável */
 const ITEMS = {};
 for (const l of LINES) { const fotos = FOTOS[l.id].split(","); let idx = 0; for (const g in l.items) l.items[g] = l.items[g].map(s => {
-  const [n0, , c1] = s.split("|"), nome = n0.replace(/ (ml|g|kg|L)\b/g, "\u00a0$1"), [cel, nota] = fotos[idx++].split("*"), it = { key: l.id + ":" + n0, linha: l, cel, nota, nome, cliente: c1 ? +c1 : null };
+  const [n0, s1, c1] = s.split("|"), nome = n0.replace(/ (ml|g|kg|L)\b/g, "\u00a0$1"), [cel, nota] = fotos[idx++].split("*"), it = { key: l.id + ":" + n0, linha: l, cel, nota, nome, salao: +s1, cliente: c1 ? +c1 : null };
   const t = n0.match(/ (\d[\d,]* (?:ml|kg|g|L))$/); it.tam = t ? t[1] : "";
   let c = n0.replace(/ \d[\d,]* (?:ml|kg|g|L)$/, "").replace(/^Cond \+ mask/, "Condicionador + máscara");
   if (CORTA[l.id]) { const s = c.replace(CORTA[l.id], "").replace(/\s+,/, ",").replace(/\s+/g, " ").trim().replace(/,$/, ""); if (s && !/^BioRestore/.test(s)) c = s[0].toUpperCase() + s.slice(1); }
@@ -321,13 +323,13 @@ for (const l of LINES) { const fotos = FOTOS[l.id].split(","); let idx = 0; for 
 }); }
 $("#nl").textContent = LINES.length; $("#ni").textContent = Object.keys(ITEMS).length;
 
-let pedido = load("nm-pedido", {}), cur = null;
+let modo = load("nm-modo", "cliente"), pedido = load("nm-pedido", {}), cur = null;
 for (const k in pedido) if (!ITEMS[k]) delete pedido[k];
 
-const preco = i => i.cliente ? `<b>${brl(i.cliente)}</b>` : `<b><small>uso profissional</small></b>`;
+const preco = i => modo === "salao" ? `<b><small>salão</small>${brl(i.salao)}${i.cliente ? `<small>cliente ${brl(i.cliente)}</small>` : ""}</b>` : i.cliente ? `<b>${brl(i.cliente)}</b>` : `<b><small>uso profissional</small></b>`;
 const foto = (i, tag = "span", attr = "") => {
   const n = CELULAS[i.linha.id], vazia = i.cel[0] === "-", num = vazia && i.cel.slice(1);
-  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=3);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
+  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=4);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
 };
 const rows = l => Object.entries(l.items).map(([g, a]) => `<div class="grp">${g}</div>` + a.map(i =>
   `<div class="row" data-n="${i.nome.toLowerCase()}" data-k="${i.key}">${foto(i, "button", `data-zoom="${i.key}" aria-label="Ver ${i.nome} de perto"`)}<div><span class="tipo">${i.curto}</span>${i.tam ? `<span class="tam">${i.tam.replace(" ", "\u00a0")}</span>` : ""}${i.uso ? `<span class="uso">${i.uso}</span>` : ""}${i.nota ? `<small>foto: ${i.nota}</small>` : ""}</div>${preco(i)}<button data-add="${i.key}" class="mais${pedido[i.key] ? " on" : ""}" aria-label="Adicionar ${i.nome} ao pedido">${pedido[i.key] || "+"}</button></div>`).join("")).join("");
@@ -341,7 +343,8 @@ $("#zoom").addEventListener("click", e => { if (e.target.id === "zoom") e.target
 /* tabela e pedido */
 function tabela() {
   const open = new Set($$("#lista details[open]").map(d => d.dataset.id));
-  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=3" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
+  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=4" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
+  $$("[data-modo]").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === modo));
   if (cur) $("#precos").innerHTML = rows(cur);
   buscar();
 }
@@ -363,21 +366,22 @@ const VENDEDORAS = [["Nayara", "5531998288611", "(31) 99828-8611"], ["Priscila R
 $("#enviar").onclick = () => $("#quem").showModal();
 $("#quem").addEventListener("click", e => { if (e.target.id === "quem" || e.target.closest("a")) $("#quem").close(); });
 function bolsa() {
-  const ks = Object.keys(pedido), qt = ks.reduce((a, k) => a + pedido[k], 0), val = i => i.cliente;
+  const ks = Object.keys(pedido), qt = ks.reduce((a, k) => a + pedido[k], 0), val = i => modo === "salao" ? i.salao : i.cliente;
   $("#pedido").hidden = !qt; save("nm-pedido", pedido);
   const tot = ks.reduce((a, k) => a + (val(ITEMS[k]) || 0) * pedido[k], 0), falta = ks.some(k => !val(ITEMS[k]));
   $("#ver").innerHTML = `<b>${qt} ${qt === 1 ? "item" : "itens"}</b><small>${tot ? brl(tot) : ""}${falta ? (tot ? " + " : "") + "a consultar" : ""}</small>`;
   $("#itens").innerHTML = ks.map(k => `<div class="item">${foto(ITEMS[k])}<span>${ITEMS[k].nome}</span><button data-sub="${k}" aria-label="Tirar um">−</button>${pedido[k]}<button data-add="${k}" aria-label="Mais um">+</button></div>`).join("");
-  const txt = "Vim pelo site e quero pedir" + ":\n" + ["Mirra", "Maison Visage"].map(mc => [mc, ks.filter(k => ITEMS[k].linha.marca === mc)]).filter(([, a]) => a.length).map(([mc, a]) => `\n*${mc}*\n` + a.map(k => `• ${pedido[k]}x ${ITEMS[k].nome}${val(ITEMS[k]) ? " (" + brl(val(ITEMS[k])) + ")" : ""}`).join("\n")).join("\n") + (tot ? `\n\nTotal: ${brl(tot)}${falta ? " + itens a consultar" : ""}` : "");
+  const txt = "Vim pelo site e quero pedir" + (modo === "salao" ? " para o salão" : "") + ":\n" + ["Mirra", "Maison Visage"].map(mc => [mc, ks.filter(k => ITEMS[k].linha.marca === mc)]).filter(([, a]) => a.length).map(([mc, a]) => `\n*${mc}*\n` + a.map(k => `• ${pedido[k]}x ${ITEMS[k].nome}${val(ITEMS[k]) ? " (" + brl(val(ITEMS[k])) + ")" : ""}`).join("\n")).join("\n") + (tot ? `\n\nTotal: ${brl(tot)}${falta ? " + itens a consultar" : ""}` : "");
   $("#vendedoras").innerHTML = VENDEDORAS.map(([n, f, v, img]) => `<a href="https://wa.me/${f}?text=${encodeURIComponent(`Olá, ${n}! ${txt}`)}" target="_blank" rel="noopener">${img ? `<img src="${img}" alt="">` : `<i>${n[0]}</i>`}<span><b>${n}</b><small>${v}</small></span></a>`).join("");
   $$(".row [data-add]").forEach(b => { const n = pedido[b.dataset.add]; b.textContent = n || "+"; b.classList.toggle("on", !!n); });
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; const { add, sub, zoom, fecha } = b.dataset;
+  const b = e.target.closest("button"); if (!b) return; const { add, sub, modo: m, zoom, fecha } = b.dataset;
   if (zoom) abrir(ITEMS[zoom]);
   if (fecha) b.closest("dialog").close();
   if (add) { pedido[add] = (pedido[add] || 0) + 1; bolsa(); }
   if (sub) { if (!--pedido[sub]) delete pedido[sub]; bolsa(); }
+  if (m) { modo = m; save("nm-modo", m); tabela(); bolsa(); }
 });
 $("#ver").onclick = () => { const o = $("#itens").hidden; $("#itens").hidden = !o; $("#ver").setAttribute("aria-expanded", o); };
 
@@ -399,13 +403,13 @@ function pick(l, first) {
   $$("#vitrine button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === l.id));
   $("#info").innerHTML = `<div><span class="selo">${l.marca}</span>${l.nova ? '<span class="nova">Lançamento</span>' : ""}<h3>${l.name}</h3></div><p class="act">${l.act}</p><p>${l.does}</p><p><span class="who">${l.who}</span></p>`;
   $("#de").textContent = l.from; $("#para").textContent = l.to; $("#precos").innerHTML = rows(l); $(".price").scrollTop = 0;
-  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=3`; p.firstElementChild.alt = "Produtos da linha " + l.name;
+  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=4`; p.firstElementChild.alt = "Produtos da linha " + l.name;
   p.classList.remove("in"); void p.offsetWidth; p.classList.add("in");
   if (!first) play(true);
 }
 const shelf = $("#vitrine"); let need = "Todos", marca = "", hov;
 const daMarca = l => !marca || l.marca === marca, ok = l => daMarca(l) && (need === "Todos" || l.need.includes(need));
-shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=3" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
+shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=4" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
 function filtrar() {
   const tem = NEEDS.filter(n => n === "Todos" || LINES.some(l => daMarca(l) && l.need.includes(n))); if (!tem.includes(need)) need = "Todos";
   $("#filtros").innerHTML = tem.map(n => `<button aria-pressed="${n === need}">${n}</button>`).join("");
