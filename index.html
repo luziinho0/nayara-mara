@@ -295,8 +295,8 @@ button{cursor:pointer}
 <dialog id="quem" aria-labelledby="quemt"><button class="x" data-fecha="1" aria-label="Fechar">×</button><h3 id="quemt">Com quem você quer falar?</h3><p>Seu pedido já vai escrito na mensagem.</p><div id="vendedoras"></div></dialog>
 <dialog id="zoom" aria-label="Detalhes do produto"></dialog>
 
-<script src="dados.js?v=2"></script>
-<script src="maison.js?v=2"></script>
+<script src="dados.js?v=3"></script>
+<script src="maison.js?v=3"></script>
 <script src="cabelo.js"></script>
 <script>
 {
@@ -327,7 +327,7 @@ for (const k in pedido) if (!ITEMS[k]) delete pedido[k];
 const preco = i => i.cliente ? `<b>${brl(i.cliente)}</b>` : `<b><small>uso profissional</small></b>`;
 const foto = (i, tag = "span", attr = "") => {
   const n = CELULAS[i.linha.id], vazia = i.cel[0] === "-", num = vazia && i.cel.slice(1);
-  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=2);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
+  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=3);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
 };
 const rows = l => Object.entries(l.items).map(([g, a]) => `<div class="grp">${g}</div>` + a.map(i =>
   `<div class="row" data-n="${i.nome.toLowerCase()}" data-k="${i.key}">${foto(i, "button", `data-zoom="${i.key}" aria-label="Ver ${i.nome} de perto"`)}<div><span class="tipo">${i.curto}</span>${i.tam ? `<span class="tam">${i.tam.replace(" ", "\u00a0")}</span>` : ""}${i.uso ? `<span class="uso">${i.uso}</span>` : ""}${i.nota ? `<small>foto: ${i.nota}</small>` : ""}</div>${preco(i)}<button data-add="${i.key}" class="mais${pedido[i.key] ? " on" : ""}" aria-label="Adicionar ${i.nome} ao pedido">${pedido[i.key] || "+"}</button></div>`).join("")).join("");
@@ -341,7 +341,7 @@ $("#zoom").addEventListener("click", e => { if (e.target.id === "zoom") e.target
 /* tabela e pedido */
 function tabela() {
   const open = new Set($$("#lista details[open]").map(d => d.dataset.id));
-  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=2" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
+  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=3" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
   if (cur) $("#precos").innerHTML = rows(cur);
   buscar();
 }
@@ -399,13 +399,13 @@ function pick(l, first) {
   $$("#vitrine button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === l.id));
   $("#info").innerHTML = `<div><span class="selo">${l.marca}</span>${l.nova ? '<span class="nova">Lançamento</span>' : ""}<h3>${l.name}</h3></div><p class="act">${l.act}</p><p>${l.does}</p><p><span class="who">${l.who}</span></p>`;
   $("#de").textContent = l.from; $("#para").textContent = l.to; $("#precos").innerHTML = rows(l); $(".price").scrollTop = 0;
-  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=2`; p.firstElementChild.alt = "Produtos da linha " + l.name;
+  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=3`; p.firstElementChild.alt = "Produtos da linha " + l.name;
   p.classList.remove("in"); void p.offsetWidth; p.classList.add("in");
   if (!first) play(true);
 }
 const shelf = $("#vitrine"); let need = "Todos", marca = "", hov;
 const daMarca = l => !marca || l.marca === marca, ok = l => daMarca(l) && (need === "Todos" || l.need.includes(need));
-shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=2" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
+shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=3" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
 function filtrar() {
   const tem = NEEDS.filter(n => n === "Todos" || LINES.some(l => daMarca(l) && l.need.includes(n))); if (!tem.includes(need)) need = "Todos";
   $("#filtros").innerHTML = tem.map(n => `<button aria-pressed="${n === need}">${n}</button>`).join("");
