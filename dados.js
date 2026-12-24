@@ -243,40 +243,40 @@ const LINES = [
 ];
 
 /* Foto de cada item, na ordem da lista: posição na cartela frascos/<linha>.webp.
-   "4*250 g" = usa a foto de outra versão (a legenda avisa); "-" = sem foto no PDF; "-15" = mostra o número no lugar. */
+   "4*250 g" = usa a foto de outra versão (a legenda avisa); "-" = sem foto; "-15" = mostra o número no lugar. */
 const FOTOS = {
- "tutano": "0,1,2,3,5,5*250 g,4,2*270 ml,3*270 ml",
- "queratina": "0,1,2,3,5,5*250 g,4,2*270 ml,3*270 ml",
- "oleosas": "0,1,2,3,5,5*250 g,4,2*270 ml,3*270 ml",
- "argan": "0,1,2,3,5,4,6*60 ml,7",
- "color": "0,1,3,2,4",
- "repair": "1,2,0,7,3,4,6,5,3*270 ml,4*270 ml,8",
- "blue": "0,1,2,4,3,6,5,8,9,10,7",
- "miss": "0,1,4,3,2",
+ "tutano": "0,1,2,3,4,4*250 g,5,6,7",
+ "queratina": "0,1,2,3,4,4*250 g,5,6,7",
+ "leite": "0,1,2,3,4,5,5*250 g,6,7,8",
+ "ginkgo": "0,1,2,3,4,5,5*250 g,6,7,8",
+ "cacau": "0,1,2,3,4,5,5*250 g,6,7,8",
+ "oleosas": "0,1,2,3,4,4*250 g,5,6,7",
+ "ouro": "0,1,2,3,4,5,5*250 g,6",
+ "argan": "0,1,2,3,4,5,6,7",
+ "color": "0,1,2,3,4",
+ "repair": "0,1,2,3,4,5,6,7,8,9,10",
+ "blue": "0,1,2,3,4,5,6,7,8,9,10",
+ "miss": "0,1,2,3,4",
  "capsitrat": "0,1,2",
- "oleos": "0,1,2,3,4,5,6,7,-,8",
+ "oleos": "0,1,2,3,4,5,6,7,8*versão Tutano e Caviar,9",
  "detox": "0,1,2",
  "fusion": "0,1,2,3",
  "plastica": "0,1,2,3",
- "po": "0,1,2,3,-15,4,5,6,-5,-20,-30",
+ "po": "0,1,2,3,-15,4,5,6,7,8,9",
  "theraplex": "0,1",
  "sos": "0,1,2,3,4",
- "hombre": "0,1,2,3*fixação suave,0*230 ml,4*60 ml,5,5*180 ml",
+ "hombre": "0,1,2,3,0*230 ml,4,5,6",
  "uniq": "0,1,2,3",
- "termo": "0,1,2",
+ "termo": "0,1,2*1 L e 60 ml",
  "trend": "0,1,-,2",
  "brilho": "0,1,2",
- "progressiva": "-,0,1,2",
+ "progressiva": "0,1,2,3",
  "hydra": "0,1,2,3",
  "ultra": "0,1,2",
  "lumina": "0,1",
  "ms": "0,1,2,3,4,5,6",
- "styling": "0,1,2*Styling Gel 250 g",
- "leite": "1,2,0,3,4,6,6*250 g,5,3*270 ml,4*270 ml",
- "ginkgo": "1,2,0,3,4,6,6*250 g,5,3*270 ml,4*270 ml",
- "cacau": "1,2,0,3,4,6,6*250 g,5,3*270 ml,4*270 ml",
- "ouro": "1,2,0,3,4,6,6*250 g,5"
+ "styling": "0,1,2"
 };
-const CELULAS = {"tutano": 6, "queratina": 6, "leite": 7, "ginkgo": 7, "cacau": 7, "oleosas": 6, "ouro": 7, "argan": 8, "color": 5, "repair": 9, "blue": 11, "miss": 5, "capsitrat": 3, "oleos": 9, "detox": 3, "fusion": 4, "plastica": 4, "po": 7, "theraplex": 2, "sos": 5, "hombre": 6, "uniq": 4, "termo": 3, "trend": 3, "brilho": 3, "progressiva": 3, "hydra": 4, "ultra": 3, "lumina": 2, "ms": 7, "styling": 3};
+const CELULAS = {"tutano": 8, "queratina": 8, "leite": 9, "ginkgo": 9, "cacau": 9, "oleosas": 8, "ouro": 7, "argan": 8, "color": 5, "repair": 11, "blue": 11, "miss": 5, "capsitrat": 3, "oleos": 10, "detox": 3, "fusion": 4, "plastica": 4, "po": 10, "theraplex": 2, "sos": 5, "hombre": 7, "uniq": 4, "termo": 3, "trend": 3, "brilho": 3, "progressiva": 4, "hydra": 4, "ultra": 3, "lumina": 2, "ms": 7, "styling": 3};
 /* nome da linha que se repete em cada item e some na lista curta */
 const CORTA = {"tutano": "Tutano e Caviar", "queratina": "Queratina e Karitê", "leite": "Proteínas do Leite", "ginkgo": "Ginkgo Biloba Fortal", "cacau": "Cacau, Açaí e Mel", "oleosas": "Vegetal", "ouro": "Jojoba e Andiroba", "argan": "Óleo de Argan", "color": "Color Revive", "repair": "Total Repair", "miss": "Miss Curls", "detox": "Detox", "fusion": "Fusion CMC", "plastica": "Plástica Capilar", "hombre": "Notario Afrodis", "uniq": "Uniq Pro 12", "hydra": "Hydra Care", "ultra": "Ultra Hydratation", "ms": "Ms Curls"};
