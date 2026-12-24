@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nayara Mara Cosméticos</title>
+<meta name="description" content="Mirra e Maison Visage para o salão e para cuidar do cabelo em casa. Veja o cabelo mudar em 3D e faça seu pedido pelo WhatsApp.">
+<meta property="og:title" content="Nayara Mara Cosméticos">
+<meta property="og:description" content="Veja o cabelo mudar em 3D e faça seu pedido pelo WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icone.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#dda896}
+:root{color-scheme:light;--dark:#2a110c;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#dda896;color:var(--dark);font:400 17px/1.5 Outfit,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Julius Sans One","Century Gothic",sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}
+p{margin:0}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--dark);color:#fff;font-weight:500;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.line{background:none;color:var(--dark);box-shadow:inset 0 0 0 1.5px var(--dark)}
+
+/* abertura */
+#topo{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#f0c9ba,#dda896 60%,#cf917f)}
+#topo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#topo header{position:relative;z-index:2;display:flex;justify-content:center;padding:18px var(--g)}
+#topo nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+#topo nav a{color:inherit;text-decoration:none;padding:10px 0;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 78%/0 1.5px no-repeat;transition:background-size .35s}
+#topo nav a:hover{background-size:100% 1.5px}
+/* a logo mantém as proporções do arquivo original */
+.logo{--w:min(84vw,calc((100svh - 250px)*1.426),calc(850px*1.426));position:absolute;z-index:1;left:50%;top:calc(50% - 26px);width:var(--w);aspect-ratio:1037/727;transform:translate(-50%,-50%);margin:0;pointer-events:none}
+.logo #mono{position:absolute;left:27.8%;top:.6%;width:43.2%;height:55.6%;background:url(img/logo-mono.webp) center/100% 100% no-repeat;opacity:0}
+.semgl .logo #mono{opacity:1}
+.logo #palavra{position:absolute;inset:70.2% 0 0;-webkit-mask:url(img/logo-nome.webp) center/100% 100% no-repeat;mask:url(img/logo-nome.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,var(--dark) 44%,#a8572a 49%,#c0713a 50%,#a8572a 51%,var(--dark) 56%) 100% 0/320% 100%;animation:abre 1.5s 1.1s cubic-bezier(.2,.8,.2,1) both,brilho 7s 3.2s ease-in-out infinite}
+@keyframes abre{from{clip-path:inset(0 50%);opacity:0}to{clip-path:inset(0 0);opacity:1}}
+@keyframes brilho{0%{background-position:100% 0}38%,100%{background-position:0 0}}
+#topo footer{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(22px,5vh,52px);display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+#topo .acoes{display:flex;gap:10px;flex-wrap:wrap}
+.sem3d{position:absolute;inset:30% 8% auto;padding:18px 22px;border-radius:24px;background:#ffffffc7;text-align:center}
+#topo footer p{font-size:clamp(18px,2vw,24px);line-height:1.3;max-width:26em}
+
+/* vitrine */
+#produtos{--bg:#d9a09a;background:var(--bg);transition:--bg .9s;padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px);overflow-x:clip}
+#produtos>h2{padding:0 var(--g)}
+.chips,.shelf{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:var(--g)}
+.chips::-webkit-scrollbar,.shelf::-webkit-scrollbar{display:none}
+.chips{gap:8px;padding-block:14px 6px}
+.marcas{display:flex;gap:10px;padding:24px var(--g) 0;flex-wrap:wrap}
+.marcas button{display:grid;place-items:center;height:76px;padding:8px 26px;border:0;border-radius:24px;background:#2a110c80;color:#fff;font-size:18px;transition:background .3s,transform .3s,box-shadow .3s}
+.marcas button:hover{transform:translateY(-2px)}
+.marcas button[aria-pressed=true]{background:var(--dark);box-shadow:0 0 0 3px #fff}
+.marcas img{height:50px;width:auto}
+.selo{display:block;margin-bottom:10px;font-weight:600}
+#lista h3{column-span:all;font-size:30px;margin:26px 0 14px}#lista h3:first-child{margin-top:12px}
+.chips button{flex:none;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#ffffff52;transition:background .3s,color .3s}
+.chips button[aria-pressed=true]{background:var(--dark);color:#fff}
+.shelfwrap{position:relative}
+.shelf{gap:6px;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);padding-block:22px 14px}
+.shelf button{flex:none;width:168px;scroll-snap-align:start;border:0;background:none;padding:0 6px 8px;text-align:center;font-size:15px;line-height:1.2;opacity:.72;transition:opacity .3s}
+.shelf img{height:112px;width:100%;object-fit:contain;object-position:50% 100%;margin-bottom:12px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(0 8px 6px #2a110c30)}
+.shelf button:hover,.shelf button[aria-pressed=true]{opacity:1}
+.shelf button[aria-pressed=true] img{transform:translateY(-6px) scale(1.12)}
+.shelf span{display:inline-block;padding-bottom:5px;background:linear-gradient(var(--dark),var(--dark)) 50% 100%/0 2px no-repeat;transition:background-size .4s}
+.shelf button[aria-pressed=true] span{background-size:100% 2px;font-weight:600}
+.arrow{position:absolute;top:56px;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:var(--dark);color:#fff;font-size:20px;line-height:1}
+.arrow:first-of-type{left:10px}.arrow:last-of-type{right:10px}
+@media(hover:none){.arrow{display:none}}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"info hair price";gap:0 clamp(16px,2.6vw,44px);padding:6px var(--g) 0;max-width:1480px;margin:auto}
+.info{grid-area:info;align-self:center}
+.info h3{font-size:clamp(34px,4.2vw,62px);color:var(--ink)}
+.info .act{font-size:clamp(19px,1.7vw,23px);font-weight:500;line-height:1.25;margin:14px 0 10px}
+.info .who{display:inline-block;margin-top:18px;padding:7px 16px;border-radius:99px;background:#ffffff5e;font-size:15px}
+.nova{display:inline-block;margin-bottom:12px;padding:4px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px}
+.info>*{animation:sobe .7s cubic-bezier(.2,.9,.3,1) both}
+.info>:nth-child(2){animation-delay:.05s}.info>:nth-child(3){animation-delay:.1s}.info>:nth-child(4){animation-delay:.15s}
+@keyframes sobe{from{transform:translateY(26px);opacity:0}}
+.hair{grid-area:hair;position:relative;height:clamp(500px,74svh,760px)}
+.hair::before{content:"";position:absolute;inset:4% -6%;background:radial-gradient(closest-side,#ffffff80,#fff0)}
+.hair canvas{position:absolute;inset:0 -8% 74px;width:116%;height:calc(100% - 74px);cursor:grab;touch-action:pan-y}
+.hair canvas:active{cursor:grabbing}
+.prod{position:absolute;right:-4%;bottom:82px;width:58%;height:38%;pointer-events:none;perspective:700px}
+.prod img{width:100%;height:100%;object-fit:contain;object-position:100% 100%;filter:drop-shadow(0 16px 12px #2a110c45);transform:rotateY(calc(var(--rx,0)*16deg)) rotateX(calc(var(--ry,0)*-10deg))}
+.prod.in{animation:entra .9s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes entra{from{transform:translate(70px,50px) rotate(9deg) scale(.7);opacity:0}}
+.ba{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;gap:0 12px;align-items:center;font-size:15px;line-height:1.2}
+.ba span:last-of-type{text-align:right}
+.ba span{opacity:.6;transition:opacity .3s}.ba span.on{opacity:1;font-weight:600}
+.ba button{min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.ba input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:30px;margin:0;background:linear-gradient(90deg,var(--ink) var(--p,0%),#ffffff8a var(--p,0%)) 0 50%/100% 4px no-repeat;cursor:ew-resize}
+.ba input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);border:3px solid #fff}
+.ba input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid #fff}
+.price{grid-area:price;align-self:center;max-height:clamp(500px,74svh,760px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;padding-right:6px}
+.seg{display:inline-flex;border-radius:99px;background:#ffffff52;padding:4px;margin-bottom:12px}
+.seg button{min-height:40px;border:0;border-radius:99px;background:none;padding:4px 18px}
+.seg button[aria-pressed=true]{background:var(--dark);color:#fff}
+.grp{font-weight:600;color:var(--ink);margin:16px 0 2px}
+.row{display:grid;grid-template-columns:68px minmax(0,1fr) auto 44px;gap:0 12px;align-items:center;min-height:84px;padding:6px 0;border-top:1px solid #2a110c2e;line-height:1.25;font-size:16px}
+.row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row small{display:block;font-weight:400;font-size:13px}
+.foto{display:grid;place-items:center;background-repeat:no-repeat;font:400 26px/1 "Julius Sans One",sans-serif;text-align:center}
+.foto.vazia{font:400 13px/1.15 Outfit,sans-serif}
+.row .foto{width:68px;height:68px;border:0;border-radius:16px;background-color:#ffffff4d;padding:0;transition:transform .3s cubic-bezier(.2,1.5,.4,1),background-color .2s}
+.row .foto:not(.vazia){cursor:zoom-in}
+.row:hover .foto{transform:scale(1.1);background-color:#ffffff80}
+#lista .foto{background-color:#e3b5a5}#lista .row:hover .foto{background-color:#d99f8c}
+.tipo{display:block;font-weight:600;font-size:17px}
+.tam{display:inline-block;margin:4px 6px 0 0;padding:2px 10px;border-radius:99px;background:var(--ink,#7a2b1c);color:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.uso{display:inline-block;margin-top:4px;font-size:14px}
+#zoom{border:0;border-radius:32px;padding:0;width:min(440px,calc(100vw - 28px));max-height:94svh;background:#fff;color:var(--dark);overflow:auto}
+#quem{border:0;border-radius:32px;padding:28px 24px 24px;width:min(440px,calc(100vw - 28px));max-height:94svh;background:#fff;color:var(--dark)}
+#quem[open]{animation:sobe .4s both}
+#quem h3{font-size:28px;margin:0 56px 8px 0}
+#vendedoras{display:grid;gap:10px;margin-top:20px}
+#vendedoras a{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 18px 10px 12px;border-radius:22px;background:#f3d9ce;color:inherit;text-decoration:none;transition:background .25s,transform .25s}
+#vendedoras a:hover{background:#e3b5a5;transform:translateX(4px)}
+#vendedoras i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--dark);color:#fff;font:400 23px/1 "Julius Sans One",sans-serif}
+#vendedoras img{flex:none;width:58px;height:58px;margin:0 -4px;border-radius:50%;object-fit:cover}
+#contato .btn img{width:40px;height:40px;border-radius:50%;margin:-4px 10px -4px -16px}
+#vendedoras b{display:block;font-weight:600;font-size:18px;line-height:1.25}
+#vendedoras small{font-size:15px}
+#quem::backdrop,#zoom::backdrop{background:#2a110cb8}
+#zoom[open]{animation:sobe .4s both}
+#zoom .foto{width:100%;aspect-ratio:1;background-color:var(--bgz);font-size:90px}
+#zoom .foto.vazia{font-size:18px}
+#zoom .txt{padding:22px 24px 24px}
+#zoom h3{font-size:28px;margin-bottom:8px}
+#zoom .fim{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}
+#zoom .fim b{font-size:24px;font-weight:600;white-space:nowrap}#zoom .fim small{display:block;font-size:14px;font-weight:400}
+#quem .x,#zoom .x{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--dark);color:#fff;font-size:22px}
+.dica{font-size:15px;margin:0 0 4px}
+.row .mais{width:36px;height:36px;margin:4px;padding:0;border:0;border-radius:50%;background:#ffffff70;font-size:20px;line-height:1;transition:background .2s,color .2s,transform .2s;position:relative}
+.row .mais::after{content:"";position:absolute;inset:-4px}
+.row .mais:hover,.row .mais.on{background:var(--dark);color:#fff}
+.row .mais.on{font-size:15px;font-weight:600}
+.row .mais:active{transform:scale(.85)}
+
+/* faixa de fotos */
+#fotos{background:#2a110c;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;overflow:clip}
+#fotos>div:first-child{padding:clamp(40px,6vw,90px) var(--g)}
+#fotos p{margin-top:18px;max-width:34em;font-size:18px}
+#fotos dl{display:flex;gap:14px 40px;flex-wrap:wrap;margin:30px 0 0}
+#fotos dt{font-size:16px}#fotos dd{margin:0;font:400 clamp(44px,5.4vw,76px)/1 "Julius Sans One",sans-serif;color:#f0b98d}
+#fotos dl div{display:flex;flex-direction:column-reverse}
+#fotos .casas{display:flex;gap:18px 40px;flex-wrap:wrap;align-items:center;margin-top:36px}#fotos .casas img{height:74px;width:auto}
+.colagem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(460px,78vh,760px);overflow:clip}
+.colagem div{display:grid;gap:10px;align-content:start}
+.colagem img{width:100%;aspect-ratio:3/4.6;object-fit:cover}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.colagem div{animation:desce linear both;animation-timeline:view()}.colagem div:nth-child(2){animation-name:subir}
+@keyframes desce{from{transform:translateY(-34%)}to{transform:translateY(0)}}
+@keyframes subir{from{transform:translateY(0)}to{transform:translateY(-34%)}}}}
+
+/* tabela */
+#tabela{background:#f3d9ce;padding:clamp(44px,6vw,88px) var(--g)}
+#tabela .topo{display:flex;justify-content:space-between;align-items:end;gap:18px 40px;flex-wrap:wrap;margin-bottom:26px}
+#tabela input{width:min(100%,380px);height:52px;border:0;border-radius:99px;background:#fff;padding:0 24px;font-size:17px}
+#tabela input::placeholder{color:#6f5349}
+#lista{columns:2;column-gap:clamp(24px,4vw,64px)}
+#lista details{break-inside:avoid;border-top:1.5px solid var(--dark);--ink:#7a2b1c}
+#lista summary{display:flex;align-items:center;gap:14px;min-height:70px;cursor:pointer;list-style:none;font:400 21px/1.15 "Julius Sans One",sans-serif}
+#lista summary::-webkit-details-marker{display:none}
+#lista summary img{width:64px;height:50px;object-fit:contain;transition:transform .35s}
+#lista summary:hover img{transform:scale(1.15) rotate(-3deg)}
+#lista summary::after{content:"+";margin-left:auto;font:300 28px Outfit;transition:transform .3s}
+#lista details[open] summary::after{transform:rotate(45deg)}
+#lista .corpo{padding-bottom:18px}
+#lista .row .mais{background:#fff}#lista .row .mais.on,#lista .row .mais:hover{background:var(--dark)}
+
+/* contato */
+#contato{position:relative;background:#1d0c08;color:#fff;overflow:clip;display:grid;align-items:end;min-height:min(92svh,860px)}
+#contato>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%}
+#contato::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d0c08e8,#1d0c0899 45%,#1d0c0800 78%),linear-gradient(0deg,#1d0c08cc,#1d0c0800 60%)}
+#contato>div{position:relative;z-index:1;padding:clamp(40px,7vw,100px) var(--g) clamp(90px,8vw,110px)}
+#contato .nm{width:min(230px,56vw);margin-bottom:34px}
+#contato p{margin:16px 0 26px;font-size:19px;max-width:28em}
+#contato .bts{display:flex;gap:12px;flex-wrap:wrap}
+#contato .btn{background:#fff;color:var(--dark)}#contato .btn.line{background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+#contato small{display:block;margin-top:34px;font-size:14px;max-width:52em;line-height:1.45}
+
+/* pedido */
+#pedido{position:fixed;z-index:20;right:16px;bottom:16px;left:16px;width:auto;max-width:440px;margin-left:auto;background:#fff;color:var(--dark);border-radius:28px;box-shadow:0 14px 44px #2a110c55;padding:10px;animation:sobe .45s both}
+#pedido .bar{display:flex;align-items:center;gap:10px}
+#pedido .ver{flex:1;text-align:left;border:0;background:none;min-height:48px;padding:0 12px;line-height:1.2}
+#pedido .ver small{display:block;font-size:14px}
+#pedido .itens{max-height:46svh;overflow-y:auto;padding:4px 12px 8px}
+#pedido .item{display:grid;grid-template-columns:50px minmax(0,1fr) 40px 24px 40px;gap:0 4px;align-items:center;text-align:center;min-height:52px;border-bottom:1px solid #2a110c22;font-size:15px;line-height:1.2}
+#pedido .item span{text-align:left}#pedido .foto{width:46px;height:46px}#pedido .foto.vazia{font-size:0}
+#pedido .item button{width:40px;height:44px;border:0;background:none;font-size:22px}
+
+@media(max-width:1080px){
+ .stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"hair info" "price price"}
+ .price{max-height:none;margin-top:30px;overflow:visible}
+}
+@media(max-width:680px){
+ .marcas{flex-wrap:nowrap;gap:8px}.marcas button{height:64px;flex:1 1 auto;padding:6px 10px}.marcas img{height:auto;max-height:44px;max-width:112px}
+ .logo{--w:88vw;aspect-ratio:1037/1010;top:calc(50% - 44px)}
+ .logo #mono{left:16%;width:68%;top:0;height:63%}.logo #palavra{inset:78.5% 0 0}
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"hair" "info" "price"}
+ .hair{height:min(66svh,500px)}.info{margin-top:22px}
+ .shelf button{width:128px}.shelf img{height:86px}
+ #fotos{grid-template-columns:minmax(0,1fr)}#lista{columns:1}
+ .colagem{height:440px}
+ #contato::after{background:linear-gradient(0deg,#1d0c08 51%,#1d0c0810 80%)}
+ #contato>img{height:auto;aspect-ratio:1;object-position:50% 0}#contato>div{padding-top:76vw}#contato .nm{width:150px;margin-bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.anima) *,html:not(.anima) *::before,html:not(.anima) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section id="topo">
+  <canvas id="nome" aria-hidden="true"></canvas>
+  <header><nav><a href="#produtos">Produtos</a><a href="#tabela">Preços</a><a href="#contato">Contato</a></nav></header>
+  <h1 class="logo" aria-label="Nayara Mara Cosméticos Professional"><span id="mono"></span><span id="palavra"></span></h1>
+  <footer>
+    <p>Mirra e Maison Visage, para o salão e para cuidar do cabelo em casa.</p>
+    <div class="acoes"><button class="btn line" id="animar" hidden>Ativar animações</button><a class="btn" href="#produtos">Ver o cabelo mudar</a></div>
+  </footer>
+</section>
+
+<section id="produtos">
+  <h2>Passe pelos produtos e veja o cabelo mudar</h2>
+  <div class="marcas" role="group" aria-label="Escolher marca"><button data-marca="" aria-pressed="true">Todas</button><button data-marca="Mirra" aria-pressed="false"><img src="img/mirra.webp" alt="Mirra Professional"></button><button data-marca="Maison Visage" aria-pressed="false"><img src="img/maison.webp" alt="Maison Visage Cosmetique"></button></div>
+  <div class="chips" id="filtros" role="group" aria-label="Filtrar por necessidade"></div>
+  <div class="shelfwrap">
+    <button class="arrow" id="ant" aria-label="Produtos anteriores">‹</button>
+    <div class="shelf" id="vitrine" role="group" aria-label="Linhas de produtos"></div>
+    <button class="arrow" id="prox" aria-label="Próximos produtos">›</button>
+  </div>
+  <div class="stage">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div class="hair" id="cena">
+      <canvas id="mecha" role="img" aria-label="Mecha de cabelo em 3D. Arraste para girar."></canvas>
+      <p class="sem3d" id="sem3d" hidden>Este navegador não abriu o cabelo 3D. Copie o link e abra no Chrome ou no Safari atualizado.</p>
+      <div class="prod" id="prod"><img alt=""></div>
+      <div class="ba">
+        <span id="de"></span><button id="repetir">Repetir</button><span id="para"></span>
+        <input type="range" id="antes" min="0" max="100" value="0" aria-label="Antes e depois">
+      </div>
+    </div>
+    <div class="price">
+      <p class="dica">Toque na foto para ver o rótulo de perto.</p>
+      <div id="precos"></div>
+    </div>
+  </div>
+</section>
+
+<section id="fotos">
+  <div>
+    <h2>Nayara Mara Cosméticos Professional</h2>
+    <p>Mirra e Maison Visage para lavar, tratar, alisar, colorir, definir e finalizar, além de óleos, spa e perfumes. Tamanhos de salão e versões home care para continuar o cuidado em casa.</p>
+    <dl><div><dt>linhas de produtos</dt><dd id="nl">30</dd></div><div><dt>itens na tabela</dt><dd id="ni"></dd></div></dl>
+    <div class="casas"><img src="img/mirra.webp" alt="Mirra Professional"><img src="img/maison.webp" alt="Maison Visage Cosmetique"></div>
+  </div>
+  <div class="colagem" aria-hidden="true">
+    <div><img src="img/capa.webp" alt=""><img src="img/mv-capa.webp" alt=""></div>
+    <div><img src="img/morena.webp" alt=""><img src="img/ondas.webp" alt=""></div>
+    <div><img src="img/cachos.webp" alt=""><img src="img/mv-morena.webp" alt=""></div>
+  </div>
+</section>
+
+<section id="tabela">
+  <div class="topo"><h2>Tabela completa</h2><input id="busca" type="search" placeholder="Buscar: máscara, cachos, 500 g" aria-label="Buscar produto"></div>
+  <p id="nada" hidden>Nenhum produto com esse nome. Tente outra palavra.</p>
+  <div id="lista"></div>
+</section>
+
+<section id="contato">
+  <img src="img/final.webp" alt="">
+  <div>
+    <img class="nm" src="img/logo-claro.webp" alt="Nayara Mara Cosméticos Professional">
+    <h2>Fale com a Nayara e equipe</h2>
+    <p>Escolha com quem falar no WhatsApp para tirar dúvidas, pedir indicação para o seu cabelo ou mandar o pedido.</p>
+    <div class="bts">
+      <a class="btn" href="https://wa.me/5531998288611" target="_blank" rel="noopener">Nayara (31) 99828-8611</a>
+      <a class="btn" href="https://wa.me/5531989138406" target="_blank" rel="noopener"><img src="img/priscila.webp" alt="">Priscila Raquel (31) 98913-8406</a>
+      <a class="btn" href="https://wa.me/5531998179928" target="_blank" rel="noopener">Júlia (31) 99817-9928</a>
+      <a class="btn line" href="https://www.instagram.com/nayara_mara_cosmeticos" target="_blank" rel="noopener">@nayara_mara_cosmeticos</a>
+    </div>
+    <small>Preços sugeridos, sujeitos a confirmação. A mecha 3D é uma simulação ilustrativa: o resultado varia de cabelo para cabelo.</small>
+  </div>
+</section>
+
+<aside id="pedido" aria-label="Seu pedido" hidden>
+  <div class="itens" id="itens" hidden></div>
+  <div class="bar"><button class="ver" id="ver" aria-expanded="false"></button><button class="btn" id="enviar">Enviar no WhatsApp</button></div>
+</aside>
+
+<dialog id="quem" aria-labelledby="quemt"><button class="x" data-fecha="1" aria-label="Fechar">×</button><h3 id="quemt">Com quem você quer falar?</h3><p>Seu pedido já vai escrito na mensagem.</p><div id="vendedoras"></div></dialog>
+<dialog id="zoom" aria-label="Detalhes do produto"></dialog>
+
+<script src="dados.js"></script>
+<script src="maison.js"></script>
+<script src="cabelo.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches, small = Math.min(innerWidth, screen.width) < 700;
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+let calm = reduz && !load("nm-anima", false); document.documentElement.classList.toggle("anima", !calm);
+const brl = n => "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+
+/* como cada tipo entra na rotina */
+const USOS = [[/colônia|barbear|descolorante|escova|theraplex|^OX/i, ""], [/^cond \+ mask/i, "Condiciona"], [/shampoo/i, "Lava"], [/máscara/i, "Trata"], [/condicionador|^balm/i, "Condiciona"], [/creme de pentear|leave-in/i, "Sem enxágue"]];
+/* itens com chave estável */
+const ITEMS = {};
+for (const l of LINES) { const fotos = FOTOS[l.id].split(","); let idx = 0; for (const g in l.items) l.items[g] = l.items[g].map(s => {
+  const [n0, , c1] = s.split("|"), nome = n0.replace(/ (ml|g|kg|L)\b/g, "\u00a0$1"), [cel, nota] = fotos[idx++].split("*"), it = { key: l.id + ":" + n0, linha: l, cel, nota, nome, cliente: c1 ? +c1 : null };
+  const t = n0.match(/ (\d[\d,]* (?:ml|kg|g|L))$/); it.tam = t ? t[1] : "";
+  let c = n0.replace(/ \d[\d,]* (?:ml|kg|g|L)$/, "").replace(/^Cond \+ mask/, "Condicionador + máscara");
+  if (CORTA[l.id]) { const s = c.replace(CORTA[l.id], "").replace(/\s+,/, ",").replace(/\s+/g, " ").trim().replace(/,$/, ""); if (s && !/^BioRestore/.test(s)) c = s[0].toUpperCase() + s.slice(1); }
+  it.curto = c; it.uso = (USOS.find(([r]) => r.test(n0)) || [])[1] || "";
+  return ITEMS[it.key] = it;
+}); }
+$("#nl").textContent = LINES.length; $("#ni").textContent = Object.keys(ITEMS).length;
+
+let pedido = load("nm-pedido", {}), cur = null;
+for (const k in pedido) if (!ITEMS[k]) delete pedido[k];
+
+const preco = i => i.cliente ? `<b>${brl(i.cliente)}</b>` : `<b><small>uso profissional</small></b>`;
+const foto = (i, tag = "span", attr = "") => {
+  const n = CELULAS[i.linha.id], vazia = i.cel[0] === "-", num = vazia && i.cel.slice(1);
+  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
+};
+const rows = l => Object.entries(l.items).map(([g, a]) => `<div class="grp">${g}</div>` + a.map(i =>
+  `<div class="row" data-n="${i.nome.toLowerCase()}" data-k="${i.key}">${foto(i, "button", `data-zoom="${i.key}" aria-label="Ver ${i.nome} de perto"`)}<div><span class="tipo">${i.curto}</span>${i.tam ? `<span class="tam">${i.tam.replace(" ", "\u00a0")}</span>` : ""}${i.uso ? `<span class="uso">${i.uso}</span>` : ""}${i.nota ? `<small>foto: ${i.nota}</small>` : ""}</div>${preco(i)}<button data-add="${i.key}" class="mais${pedido[i.key] ? " on" : ""}" aria-label="Adicionar ${i.nome} ao pedido">${pedido[i.key] || "+"}</button></div>`).join("")).join("");
+function abrir(i) {
+  const z = $("#zoom"); z.style.setProperty("--bgz", i.linha.bg);
+  z.innerHTML = `${foto(i, "div", `role="img" aria-label="${i.nome}"`)}<button class="x" data-fecha="1" aria-label="Fechar">×</button><div class="txt"><h3>${i.nome}</h3><p><b>Linha ${i.linha.name}.</b> ${i.linha.does}</p>${i.nota ? `<p class="dica">A foto mostra a versão: ${i.nota}.</p>` : ""}<div class="fim">${preco(i)}<button class="btn" data-add="${i.key}" data-fecha="1">Adicionar</button></div></div>`;
+  z.showModal();
+}
+$("#zoom").addEventListener("click", e => { if (e.target.id === "zoom") e.target.close(); });
+
+/* tabela e pedido */
+function tabela() {
+  const open = new Set($$("#lista details[open]").map(d => d.dataset.id));
+  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
+  if (cur) $("#precos").innerHTML = rows(cur);
+  buscar();
+}
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let buscando = false;
+function buscar() {
+  const q = plain($("#busca").value.trim()).split(/\s+/).filter(Boolean); let n = 0;
+  $$("#lista details").forEach(d => {
+    const l = LINES.find(x => x.id === d.dataset.id), extra = plain([l.name, l.marca, l.act, l.who, ...l.need].join(" ")); let c = 0;
+    d.querySelectorAll(".row").forEach(r => { const ok = q.every(w => (extra + " " + plain(r.dataset.n)).includes(w)); r.hidden = !ok; c += ok; });
+    d.querySelectorAll(".grp").forEach(g => { let e = g.nextElementSibling, v = false; while (e?.className === "row") { v ||= !e.hidden; e = e.nextElementSibling; } g.hidden = !v; });
+    d.hidden = !c; n += c; if (q.length) d.open = true; else if (buscando) d.open = false;
+  });
+  $$("#lista h3").forEach(t => t.hidden = !$$(`#lista details[data-m="${t.dataset.m}"]`).some(d => !d.hidden));
+  buscando = q.length > 0; $("#nada").hidden = n > 0;
+}
+$("#busca").addEventListener("input", buscar);
+const VENDEDORAS = [["Nayara", "5531998288611", "(31) 99828-8611"], ["Priscila Raquel", "5531989138406", "(31) 98913-8406", "img/priscila.webp"], ["Júlia", "5531998179928", "(31) 99817-9928"]];
+$("#enviar").onclick = () => $("#quem").showModal();
+$("#quem").addEventListener("click", e => { if (e.target.id === "quem" || e.target.closest("a")) $("#quem").close(); });
+function bolsa() {
+  const ks = Object.keys(pedido), qt = ks.reduce((a, k) => a + pedido[k], 0), val = i => i.cliente;
+  $("#pedido").hidden = !qt; save("nm-pedido", pedido);
+  const tot = ks.reduce((a, k) => a + (val(ITEMS[k]) || 0) * pedido[k], 0), falta = ks.some(k => !val(ITEMS[k]));
+  $("#ver").innerHTML = `<b>${qt} ${qt === 1 ? "item" : "itens"}</b><small>${tot ? brl(tot) : ""}${falta ? (tot ? " + " : "") + "a consultar" : ""}</small>`;
+  $("#itens").innerHTML = ks.map(k => `<div class="item">${foto(ITEMS[k])}<span>${ITEMS[k].nome}</span><button data-sub="${k}" aria-label="Tirar um">−</button>${pedido[k]}<button data-add="${k}" aria-label="Mais um">+</button></div>`).join("");
+  const txt = "Vim pelo site e quero pedir" + ":\n" + ["Mirra", "Maison Visage"].map(mc => [mc, ks.filter(k => ITEMS[k].linha.marca === mc)]).filter(([, a]) => a.length).map(([mc, a]) => `\n*${mc}*\n` + a.map(k => `• ${pedido[k]}x ${ITEMS[k].nome}${val(ITEMS[k]) ? " (" + brl(val(ITEMS[k])) + ")" : ""}`).join("\n")).join("\n") + (tot ? `\n\nTotal: ${brl(tot)}${falta ? " + itens a consultar" : ""}` : "");
+  $("#vendedoras").innerHTML = VENDEDORAS.map(([n, f, v, img]) => `<a href="https://wa.me/${f}?text=${encodeURIComponent(`Olá, ${n}! ${txt}`)}" target="_blank" rel="noopener">${img ? `<img src="${img}" alt="">` : `<i>${n[0]}</i>`}<span><b>${n}</b><small>${v}</small></span></a>`).join("");
+  $$(".row [data-add]").forEach(b => { const n = pedido[b.dataset.add]; b.textContent = n || "+"; b.classList.toggle("on", !!n); });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const { add, sub, zoom, fecha } = b.dataset;
+  if (zoom) abrir(ITEMS[zoom]);
+  if (fecha) b.closest("dialog").close();
+  if (add) { pedido[add] = (pedido[add] || 0) + 1; bolsa(); }
+  if (sub) { if (!--pedido[sub]) delete pedido[sub]; bolsa(); }
+});
+$("#ver").onclick = () => { const o = $("#itens").hidden; $("#itens").hidden = !o; $("#ver").setAttribute("aria-expanded", o); };
+
+/* cena 3D */
+const nome = Hair.logo($("#nome"), $("#mono"), small), mecha = Hair.lock($("#mecha"), small);
+if (!nome) document.documentElement.classList.add("semgl");
+$("#sem3d").hidden = !!mecha;
+const flat = s => [...s.v, ...Hair.rgb(s.root), ...Hair.rgb(s.tip)];
+const st = { A: flat(LINES[0].a), B: flat(LINES[0].b), prog: 0, rot: [0, 0], wind: [0, 0], glow: [1, 1, 1], time: 0 };
+let from = null, t0 = 0, playing = false, manual = false;
+const setProg = p => { st.prog = p; const r = $("#antes"); r.value = p * 100; r.style.setProperty("--p", p * 100 + "%"); $("#de").classList.toggle("on", p < .5); $("#para").classList.toggle("on", p >= .5); };
+function play(morph) { from = morph ? { A: [...st.A], B: [...st.B], p: st.prog } : { A: flat(cur.a), B: flat(cur.b), p: st.prog }; t0 = performance.now(); playing = true; manual = false; if (calm) { st.A = flat(cur.a); st.B = flat(cur.b); playing = false; setProg(1); once(); } }
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+function pick(l, first) {
+  if (cur === l) return; cur = l;
+  const s = $("#produtos").style; s.setProperty("--bg", l.bg); s.setProperty("--ink", l.ink);
+  st.glow = Hair.rgb(l.ink).map(v => Math.min(1, v * .8 + .35));
+  $$("#vitrine button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === l.id));
+  $("#info").innerHTML = `<div><span class="selo">${l.marca}</span>${l.nova ? '<span class="nova">Lançamento</span>' : ""}<h3>${l.name}</h3></div><p class="act">${l.act}</p><p>${l.does}</p><p><span class="who">${l.who}</span></p>`;
+  $("#de").textContent = l.from; $("#para").textContent = l.to; $("#precos").innerHTML = rows(l); $(".price").scrollTop = 0;
+  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp`; p.firstElementChild.alt = "Produtos da linha " + l.name;
+  p.classList.remove("in"); void p.offsetWidth; p.classList.add("in");
+  if (!first) play(true);
+}
+const shelf = $("#vitrine"); let need = "Todos", marca = "", hov;
+const daMarca = l => !marca || l.marca === marca, ok = l => daMarca(l) && (need === "Todos" || l.need.includes(need));
+shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
+function filtrar() {
+  const tem = NEEDS.filter(n => n === "Todos" || LINES.some(l => daMarca(l) && l.need.includes(n))); if (!tem.includes(need)) need = "Todos";
+  $("#filtros").innerHTML = tem.map(n => `<button aria-pressed="${n === need}">${n}</button>`).join("");
+  $$(".marcas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.marca === marca));
+  $$("#vitrine button").forEach((x, i) => x.hidden = !ok(LINES[i])); shelf.scrollTo({ left: 0 });
+  if (cur && !ok(cur)) pick(LINES.find(ok));
+}
+$("#filtros").onclick = e => { const b = e.target.closest("button"); if (b) { need = b.textContent; filtrar(); } };
+$(".marcas").onclick = e => { const b = e.target.closest("button"); if (b) { marca = b.dataset.marca; filtrar(); } };
+filtrar();
+const byId = b => LINES.find(l => l.id === b.dataset.id);
+shelf.addEventListener("pointerover", e => { const b = e.target.closest("button"); clearTimeout(hov); if (b && e.pointerType === "mouse") hov = setTimeout(() => pick(byId(b)), 110); });
+shelf.addEventListener("pointerleave", () => clearTimeout(hov));
+shelf.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cur === byId(b) ? play() : pick(byId(b)); } });
+shelf.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) pick(byId(e.target)); });
+$("#ant").onclick = () => shelf.scrollBy({ left: -shelf.clientWidth * .7, behavior: "smooth" });
+$("#prox").onclick = () => shelf.scrollBy({ left: shelf.clientWidth * .7, behavior: "smooth" });
+$("#repetir").onclick = () => play();
+$("#antes").oninput = e => { playing = false; manual = true; st.A = flat(cur.a); st.B = flat(cur.b); setProg(e.target.value / 100); once(); };
+
+/* mouse, arraste e rolagem */
+const m = { x: 0, y: 0, sx: 0, sy: 0, hx: 9, hy: 9, tx: 9, ty: 9 }; let drag = null, spin = 0, vel = 0, wind = 0;
+addEventListener("pointermove", e => { m.x = e.clientX / innerWidth * 2 - 1; m.y = 1 - e.clientY / innerHeight * 2; });
+$("#topo").addEventListener("pointermove", e => { const r = $("#nome").getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width * 2 - 1; m.ty = 1 - (e.clientY - r.top) / r.height * 2; if (m.hx === 9) { m.hx = m.tx; m.hy = m.ty; } });
+$("#topo").addEventListener("pointerleave", () => { m.tx = m.hx = 9; });
+const cv = $("#mecha");
+cv.addEventListener("pointerdown", e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => { if (drag !== null) { vel = (e.clientX - drag) * .009; spin += vel; wind += (e.clientX - drag) * .02; drag = e.clientX; if (calm) once(); } });
+for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => drag = null);
+
+const seen = { nome: true, mecha: false }; let started = false;
+const io = new IntersectionObserver(es => es.forEach(e => { seen[e.target.id === "topo" ? "nome" : "mecha"] = e.isIntersecting; if (e.target.id === "cena" && e.intersectionRatio > .3 && !started) { started = true; play(); } }), { threshold: [0, .35] });
+io.observe($("#topo")); io.observe($("#cena"));
+
+let born = performance.now(), last = born;
+function step(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  m.sx += (m.x - m.sx) * .06; m.sy += (m.y - m.sy) * .06; m.hx += (m.tx - m.hx) * .16; m.hy += (m.ty - m.hy) * .16;
+  if (seen.nome && nome) nome.render({ time: calm ? 0 : (now - born) / 1000, comb: calm ? 1 : Math.min(1, (now - born) / 3200), loose: calm ? 0 : Math.min(1, Math.max(0, scrollY / innerHeight * 1.25 - .1)), mx: m.sx, my: m.sy, hx: m.hx, hy: m.hy });
+  if (playing) {
+    const t = (now - t0) / 1000, k = ease(Math.min(1, t / .65));
+    const A = flat(cur.a), B = flat(cur.b);
+    st.A = from.A.map((v, i) => v + (A[i] - v) * k); st.B = from.B.map((v, i) => v + (B[i] - v) * k);
+    setProg(t < .75 ? from.p * (1 - k) : ease(Math.min(1, (t - .75) / 2.3)));
+    if (t > 3.1) playing = false;
+  }
+  if (seen.mecha && mecha) {
+    if (drag === null) { spin += vel; vel *= .94; }
+    wind *= .93; st.time = calm ? 0 : (now - born) / 1000;
+    st.rot = [spin + m.sx * .35 + (calm ? 0 : Math.sin(st.time * .4) * .18), m.sy * -.08]; st.wind = [m.sx * .35 + wind, m.sy * .3]; mecha.render(st);
+    const im = $("#prod img"); im.style.setProperty("--rx", m.sx.toFixed(3)); im.style.setProperty("--ry", m.sy.toFixed(3));
+  }
+}
+let queued = false; const once = () => { if (!queued) { queued = true; requestAnimationFrame(t => { queued = false; step(t); }); } };
+const loop = t => { step(t); requestAnimationFrame(loop); };
+/* quem usa "reduzir movimento" no aparelho vê parado, mas pode ligar */
+$("#animar").hidden = !calm;
+$("#animar").onclick = () => { calm = false; save("nm-anima", true); document.documentElement.classList.add("anima"); $("#animar").hidden = true; born = last = performance.now(); st.prog = 0; play(); requestAnimationFrame(loop); };
+pick(LINES[0], true); setProg(0); tabela(); bolsa();
+if (calm) { setProg(1); addEventListener("scroll", once, { passive: true }); addEventListener("resize", once); once(); } else requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
